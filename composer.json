@@ -1,0 +1,41 @@
+{
+    "name": "kimai/api-client",
+    "description": "PHP client for the Kimai time-tracking API",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Kimai",
+            "email": "support@kimai.org"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "guzzlehttp/guzzle": "^7.0",
+        "psr/http-client": "^1.0",
+        "psr/cache": "^3.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0",
+        "phpstan/phpstan": "^1.10",
+        "friendsofphp/php-cs-fixer": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kimai\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kimai\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
