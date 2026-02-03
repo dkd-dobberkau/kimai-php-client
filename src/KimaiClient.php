@@ -46,7 +46,7 @@ final class KimaiClient
     public function __construct(
         string $baseUrl,
         string $apiToken,
-        string $username,
+        ?string $username = null,
         ?HttpClientInterface $httpClient = null,
         ?CacheItemPoolInterface $cache = null,
         int $cacheTtl = 300,

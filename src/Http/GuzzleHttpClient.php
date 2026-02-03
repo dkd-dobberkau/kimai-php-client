@@ -23,13 +23,13 @@ final class GuzzleHttpClient implements HttpClientInterface
     /** @var array{page: int, perPage: int, totalCount: int, totalPages: int}|null */
     private ?array $paginationInfo = null;
 
-    public function __construct(string $baseUrl, string $apiToken, string $username, ?Client $client = null)
+    /** @phpstan-ignore constructor.unusedParameter (kept for backwards compatibility) */
+    public function __construct(string $baseUrl, string $apiToken, ?string $username = null, ?Client $client = null)
     {
         $this->client = $client ?? new Client([
             'base_uri' => rtrim($baseUrl, '/') . '/api/',
             'headers' => [
-                'X-AUTH-TOKEN' => $apiToken,
-                'X-AUTH-USER' => $username,
+                'Authorization' => 'Bearer ' . $apiToken,
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
             ],
