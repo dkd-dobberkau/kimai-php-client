@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Kimai\Api;
 
+use DateTimeImmutable;
+use DateTimeInterface;
 use Generator;
 use Kimai\Model\Timesheet;
 
@@ -19,8 +21,8 @@ final class TimesheetsApi extends AbstractApi
         ?int $customer = null,
         ?int $project = null,
         ?int $activity = null,
-        ?\DateTimeInterface $begin = null,
-        ?\DateTimeInterface $end = null,
+        ?DateTimeInterface $begin = null,
+        ?DateTimeInterface $end = null,
         ?bool $exported = null,
         ?bool $billable = null,
         ?bool $active = null,
@@ -57,8 +59,8 @@ final class TimesheetsApi extends AbstractApi
         ?int $customer = null,
         ?int $project = null,
         ?int $activity = null,
-        ?\DateTimeInterface $begin = null,
-        ?\DateTimeInterface $end = null,
+        ?DateTimeInterface $begin = null,
+        ?DateTimeInterface $end = null,
         ?bool $exported = null,
         ?bool $billable = null,
         int $size = 50,
@@ -98,8 +100,8 @@ final class TimesheetsApi extends AbstractApi
         ?int $customer = null,
         ?int $project = null,
         ?int $activity = null,
-        ?\DateTimeInterface $begin = null,
-        ?\DateTimeInterface $end = null,
+        ?DateTimeInterface $begin = null,
+        ?DateTimeInterface $end = null,
         ?bool $exported = null,
         ?bool $billable = null,
     ): array {
@@ -146,14 +148,14 @@ final class TimesheetsApi extends AbstractApi
     public function start(
         int $project,
         int $activity,
-        ?\DateTimeInterface $begin = null,
+        ?DateTimeInterface $begin = null,
         ?string $description = null,
         array $tags = [],
     ): Timesheet {
         $data = $this->post('timesheets', $this->filterParams([
             'project' => $project,
             'activity' => $activity,
-            'begin' => $this->formatDateTime($begin ?? new \DateTimeImmutable()),
+            'begin' => $this->formatDateTime($begin ?? new DateTimeImmutable()),
             'description' => $description,
             'tags' => $tags !== [] ? implode(',', $tags) : null,
         ]));
@@ -177,8 +179,8 @@ final class TimesheetsApi extends AbstractApi
         int $id,
         ?int $project = null,
         ?int $activity = null,
-        ?\DateTimeInterface $begin = null,
-        ?\DateTimeInterface $end = null,
+        ?DateTimeInterface $begin = null,
+        ?DateTimeInterface $end = null,
         ?string $description = null,
         ?bool $exported = null,
         ?bool $billable = null,

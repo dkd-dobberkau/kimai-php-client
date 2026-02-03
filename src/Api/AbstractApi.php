@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Kimai\Api;
 
+use DateTimeInterface;
 use Kimai\Http\HttpClientInterface;
 
 abstract class AbstractApi
 {
     public function __construct(
-        protected readonly HttpClientInterface $client
-    ) {
-    }
+        protected readonly HttpClientInterface $client,
+    ) {}
 
     /**
      * @param array<string, mixed> $params
@@ -59,10 +59,10 @@ abstract class AbstractApi
      */
     protected function filterParams(array $params): array
     {
-        return array_filter($params, fn ($value) => $value !== null);
+        return array_filter($params, fn($value) => $value !== null);
     }
 
-    protected function formatDateTime(?\DateTimeInterface $dateTime): ?string
+    protected function formatDateTime(?DateTimeInterface $dateTime): ?string
     {
         return $dateTime?->format('Y-m-d\TH:i:s');
     }

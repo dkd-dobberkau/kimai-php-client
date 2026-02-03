@@ -4,6 +4,4 @@ declare(strict_types=1);
 
 namespace Kimai\Exception;
 
-final class ServerException extends KimaiException
-{
-}
+final class ServerException extends KimaiException {}

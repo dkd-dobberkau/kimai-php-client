@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Kimai\Model;
 
+use DateTimeImmutable;
+
 readonly class Project
 {
     /**
@@ -18,8 +20,8 @@ readonly class Project
         public bool $visible = true,
         public bool $billable = true,
         public ?string $color = null,
-        public ?\DateTimeImmutable $start = null,
-        public ?\DateTimeImmutable $end = null,
+        public ?DateTimeImmutable $start = null,
+        public ?DateTimeImmutable $end = null,
         public array $metaFields = [],
     ) {}
 
@@ -32,7 +34,7 @@ readonly class Project
         $customerId = null;
 
         if (isset($data['customer'])) {
-            if (is_array($data['customer'])) {
+            if (\is_array($data['customer'])) {
                 $customer = Customer::fromArray($data['customer']);
                 $customerId = $customer->id;
             } else {
@@ -49,8 +51,8 @@ readonly class Project
             visible: $data['visible'] ?? true,
             billable: $data['billable'] ?? true,
             color: $data['color'] ?? null,
-            start: isset($data['start']) ? new \DateTimeImmutable($data['start']) : null,
-            end: isset($data['end']) ? new \DateTimeImmutable($data['end']) : null,
+            start: isset($data['start']) ? new DateTimeImmutable($data['start']) : null,
+            end: isset($data['end']) ? new DateTimeImmutable($data['end']) : null,
             metaFields: $data['metaFields'] ?? [],
         );
     }

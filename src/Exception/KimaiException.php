@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Kimai\Exception;
 
 use Exception;
+use Throwable;
 
 class KimaiException extends Exception
 {
@@ -12,7 +13,7 @@ class KimaiException extends Exception
         string $message,
         private readonly int $statusCode = 0,
         private readonly ?string $responseBody = null,
-        ?\Throwable $previous = null,
+        ?Throwable $previous = null,
     ) {
         parent::__construct($message, $statusCode, $previous);
     }

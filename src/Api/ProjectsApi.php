@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kimai\Api;
 
+use DateTimeInterface;
 use Generator;
 use Kimai\Model\Project;
 
@@ -17,8 +18,8 @@ final class ProjectsApi extends AbstractApi
     public function list(
         ?int $customer = null,
         ?bool $visible = null,
-        ?\DateTimeInterface $start = null,
-        ?\DateTimeInterface $end = null,
+        ?DateTimeInterface $start = null,
+        ?DateTimeInterface $end = null,
         ?string $term = null,
         int $page = 1,
         int $size = 50,
@@ -106,8 +107,8 @@ final class ProjectsApi extends AbstractApi
         ?bool $visible = null,
         ?bool $billable = null,
         ?string $color = null,
-        ?\DateTimeInterface $start = null,
-        ?\DateTimeInterface $end = null,
+        ?DateTimeInterface $start = null,
+        ?DateTimeInterface $end = null,
     ): Project {
         $data = $this->post('projects', $this->filterParams([
             'name' => $name,
@@ -134,8 +135,8 @@ final class ProjectsApi extends AbstractApi
         ?bool $visible = null,
         ?bool $billable = null,
         ?string $color = null,
-        ?\DateTimeInterface $start = null,
-        ?\DateTimeInterface $end = null,
+        ?DateTimeInterface $start = null,
+        ?DateTimeInterface $end = null,
     ): Project {
         $data = $this->patch("projects/{$id}", $this->filterParams([
             'name' => $name,

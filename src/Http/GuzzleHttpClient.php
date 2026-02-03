@@ -15,6 +15,7 @@ use Kimai\Exception\RateLimitException;
 use Kimai\Exception\ServerException;
 use Kimai\Exception\ValidationException;
 use Psr\Http\Message\ResponseInterface;
+use Throwable;
 
 final class GuzzleHttpClient implements HttpClientInterface
 {
@@ -80,7 +81,7 @@ final class GuzzleHttpClient implements HttpClientInterface
                 'Server error: ' . $e->getMessage(),
                 $response->getStatusCode(),
                 (string) $response->getBody(),
-                $e
+                $e,
             );
         }
     }
@@ -106,12 +107,12 @@ final class GuzzleHttpClient implements HttpClientInterface
         string $message,
         int $statusCode,
         string $body,
-        \Throwable $previous
+        Throwable $previous,
     ): ValidationException {
         $exception = new ValidationException($message, $statusCode, $body, $previous);
         $decoded = json_decode($body, true);
 
-        if (is_array($decoded) && isset($decoded['errors']) && is_array($decoded['errors'])) {
+        if (\is_array($decoded) && isset($decoded['errors']) && \is_array($decoded['errors'])) {
             $exception->setErrors($decoded['errors']);
         }
 
@@ -122,7 +123,7 @@ final class GuzzleHttpClient implements HttpClientInterface
     {
         $decoded = json_decode($body, true);
 
-        return is_array($decoded) ? ($decoded['message'] ?? $decoded['error'] ?? null) : null;
+        return \is_array($decoded) ? ($decoded['message'] ?? $decoded['error'] ?? null) : null;
     }
 
     private function extractRetryAfter(ResponseInterface $response): ?int
@@ -145,7 +146,7 @@ final class GuzzleHttpClient implements HttpClientInterface
 
         $decoded = json_decode($body, true);
 
-        return is_array($decoded) ? $decoded : [];
+        return \is_array($decoded) ? $decoded : [];
     }
 
     private function extractPaginationInfo(ResponseInterface $response): void

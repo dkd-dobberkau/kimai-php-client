@@ -30,7 +30,7 @@ readonly class Activity
         $projectId = null;
 
         if (isset($data['project'])) {
-            if (is_array($data['project'])) {
+            if (\is_array($data['project'])) {
                 $project = Project::fromArray($data['project']);
                 $projectId = $project->id;
             } else {
