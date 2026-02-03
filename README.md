@@ -1,16 +1,19 @@
 # Kimai PHP Client
 
-A type-safe PHP client for the [Kimai](https://www.kimai.org/) REST API.
+A type-safe PHP client for the [Kimai](https://www.kimai.org/) time-tracking REST API.
+
+> **Disclaimer:** This is an unofficial client library. "Kimai" is a trademark of [Kevin Papst](https://www.kevinpapst.de/). This project is not affiliated with, endorsed by, or sponsored by the Kimai project or its maintainers.
 
 ## Requirements
 
 - PHP 8.2+
 - Guzzle 7.0+
+- Kimai 2.x instance with API access
 
 ## Installation
 
 ```bash
-composer require kimai/api-client
+composer require dkd-dobberkau/kimai-php-client
 ```
 
 ## Usage
@@ -20,8 +23,7 @@ use Kimai\KimaiClient;
 
 $kimai = new KimaiClient(
     baseUrl: 'https://your-kimai-instance.com',
-    apiToken: 'your-api-token',
-    username: 'your-username',
+    apiToken: 'your-api-token',  // Bearer token from Kimai API Access
 );
 
 // List timesheets
